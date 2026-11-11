@@ -27,6 +27,9 @@ Use **“Charles, me situa”**, **“Where are we on the MVP?”** or **“What
 npx skills add rocker-code/my-ai-skills --skill roadmap-status
 ```
 
+The global installation already includes this skill. This command is for the
+legacy method or a separate partial installation.
+
 Add this routing instruction to the Web project's instructions:
 
 ```text
@@ -49,6 +52,9 @@ Use **“Show progress for this milestone: URL”** or **“How is milestone 13 
 ```bash
 npx skills add rocker-code/my-ai-skills --skill milestone-progress
 ```
+
+The global installation already includes this skill. This command is for the
+legacy method or a separate partial installation.
 
 
 ## Lifecycle
@@ -469,7 +475,7 @@ The root `skills/`, `protocol/`, `templates/`, and helper scripts remain the can
 scripts/sync-skill-references
 ```
 
-The former personal ChatGPT/Codex plugin distribution is discontinued in this repository. Install the official skills using the instructions above; existing personal installations are not automatically uninstalled. Codex skills and the ChatGPT Web workflow remain available.
+The former personal ChatGPT/Codex plugin distribution is discontinued in this repository. For OpenCode, use [global installation](Global-installation); for per-project installations or other agents, see the [legacy procedure](Legacy-installation). Existing personal installations are not automatically uninstalled. Codex skills and the ChatGPT Web workflow remain available.
 
 ## Taking care of one issue
 

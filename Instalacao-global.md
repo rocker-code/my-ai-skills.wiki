@@ -1,11 +1,48 @@
 ## Instalação global (OpenCode)
 
-Em Linux/macOS, instale ou atualize sob pedido explícito para seu usuário com **um único comando**. Não é
-necessário clonar a fonte, copiar complementos nem alterar cada repositório.
-Antes de executar, confira a origem deste comando: o SHA completo da revisão
-aprovada (`57733e891659174b79c772fb4f16d8b47fe6c93c`) e o SHA-256
-**literal, publicado aqui independentemente do download**
-(`07caf29cb6a331fbb00310a3e3df836834b8f55aa89059f28032f6f8a8215fa1`).
+Em Linux/macOS, instale para seu usuário sem clonar a fonte, copiar complementos
+nem alterar cada repositório. É necessário ter Git, Python 3.10+ POSIX,
+`curl`, `gh`, `jq` e OpenCode V2 no `PATH`. OpenSpec é obrigatório para **usar**
+o fluxo, mas não precisa ser pré-instalado: o instalador preserva o CLI
+existente ou prepara a distribuição standalone oficial no escopo do usuário.
+
+### Instalar ou atualizar para a revisão mais recente
+
+> Os lançadores abaixo entrarão na `main` após o merge da
+> [PR #56](https://github.com/rocker-code/my-ai-skills/pull/56). Até lá, use a
+> alternativa verificada desta página.
+
+Instale diretamente do GitHub:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/rocker-code/my-ai-skills/main/scripts/install.sh | sh
+```
+
+Para atualizar sob pedido explícito:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/rocker-code/my-ai-skills/main/scripts/update.sh | sh
+```
+
+**Ambos instalam a revisão mais recente da `main` quando executados**, sem
+atualizações agendadas. `update.sh` explicita a intenção de atualizar; resolve
+a revisão de `main` e chama o mesmo instalador. `install.sh` baixa um
+**instalador de entrada** fixado no commit
+`57733e891659174b79c772fb4f16d8b47fe6c93c`, confere seu SHA-256 literal
+`07caf29cb6a331fbb00310a3e3df836834b8f55aa89059f28032f6f8a8215fa1`
+e o usa para instalar a revisão selecionada. Os lançadores baixados de `main`
+**não são verificados por esse digest**: revise o código antes de executar.
+Se o `curl` inicial falhar, ele avisa, mas o pipeline pode retornar sucesso sem
+ter instalado nada. O instalador não altera projetos automaticamente.
+
+### Alternativa: entrada verificada e revisão escolhida
+
+Se não quiser executar um lançador mutável de `main`, use o comando abaixo.
+Ele verifica a entrada **antes** de executá-la e instala a revisão indicada.
+Confira a origem: o SHA completo da entrada aprovada é
+`57733e891659174b79c772fb4f16d8b47fe6c93c` e seu SHA-256 **literal,
+publicado aqui independentemente do download** é
+`07caf29cb6a331fbb00310a3e3df836834b8f55aa89059f28032f6f8a8215fa1`.
 Não obtenha o hash novamente do arquivo que acabou de baixar.
 
 ```bash
@@ -15,8 +52,7 @@ Não obtenha o hash novamente do arquivo que acabou de baixar.
   python3 "$tmp" --revision 57733e891659174b79c772fb4f16d8b47fe6c93c --agent opencode )
 ```
 
-Requisitos externos: Git, Python 3.10+ POSIX, `curl`, `gh`, `jq` e OpenCode V2
-no `PATH`. O CLI OpenSpec existente é preservado; se ausente, o instalador
+O CLI OpenSpec existente é preservado; se ausente, o instalador
 usa a distribuição standalone oficial no escopo do usuário, verifica a versão
 e solicita inclusão de seu diretório no `PATH` quando necessário. Não instala
 Node, stacks Magento/Mobile, não autentica `gh` nem altera o shell.
@@ -34,9 +70,10 @@ o ponteiro para a instalação anterior. Versões antigas permanecem disponívei
 Arquivos `.ai-workflow/` e skills locais já existentes são preservados; no
 OpenCode, a skill local homônima tem precedência sobre a global.
 
-Para atualizar, aprove uma revisão Git completa da fonte, revise a entrada e
-o digest literal acima, e substitua **somente** o SHA de `--revision` pela
-revisão aprovada (a entrada fica fixada no commit da URL). Não execute
+Para escolher manualmente outra revisão com o comando verificado, aprove um
+SHA Git completo da fonte, revise a entrada e o digest literal acima, e
+substitua **somente** o SHA de `--revision` pela revisão aprovada (a entrada
+fica fixada no commit da URL). Não execute
 `active/scripts/install-global` nem `npx skills update`: o ativo local não é
 raiz de confiança, e o gerenciador de skills não atualiza o pacote inteiro.
 A saída informa `state=installed|updated|already current|partial|blocked`,
@@ -66,7 +103,10 @@ regras locais. Cópias `.ai-workflow/` sem baseline, clones legados e projetos
 fechados não são migrados automaticamente; nenhum outro repositório é varrido.
 Faça nova sessão OpenCode para recarregar a descoberta.
 
-Verifique após a instalação (sem entrar neste repositório):
+Os lançadores `install.sh` e `update.sh` conferem automaticamente após a
+execução o manifesto, um auxiliar executável, a skill `apply-issue` e a versão
+do OpenSpec; uma falha retorna erro. Se usar o comando manual acima, ou para
+diagnosticar uma instalação, verifique (sem entrar neste repositório):
 
 ```bash
 test -f "${XDG_DATA_HOME:-$HOME/.local/share}/my-ai-skills/active/manifest.json"
@@ -96,6 +136,7 @@ listagem da API V2 é assíncrona e depende da localização: a primeira respost
 vazia não prova ausência. O smoke não usa credenciais/modelo e não comprova
 uma resposta de IA aos comandos.
 
-Não há atualizações automáticas. Reinvocar este
-comando aplica apenas esta revisão aprovada; não substitua os literais por
-`main` ou por um hash calculado do próprio download.
+Não há atualizações em segundo plano. Os lançadores consultam a `main` ao
+serem chamados; repetir **o comando manual verificado** acima aplica apenas a
+revisão escolhida. Não substitua os literais da URL ou do digest por `main` ou
+por um hash calculado do próprio download.

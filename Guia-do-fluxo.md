@@ -27,6 +27,9 @@ Use **“Charles, me situa”**, **“Como estamos no MVP?”** ou **“O que fa
 npx skills add rocker-code/my-ai-skills --skill roadmap-status
 ```
 
+Na instalação global, a skill já vem no pacote. Este comando serve para o
+método legado ou uma instalação parcial separada.
+
 No agente Web, acrescente às instruções do projeto:
 
 ```text
@@ -49,6 +52,9 @@ Use **“Mostre a evolução deste milestone: URL”** ou **“Como está o mile
 ```bash
 npx skills add rocker-code/my-ai-skills --skill milestone-progress
 ```
+
+Na instalação global, a skill já vem no pacote. Este comando serve para o
+método legado ou uma instalação parcial separada.
 
 
 ## Fluxo de trabalho
@@ -469,7 +475,7 @@ Os diretórios `skills/`, `protocol/`, `templates/` e os scripts auxiliares na r
 scripts/sync-skill-references
 ```
 
-A antiga distribuição como plugin pessoal ChatGPT/Codex foi descontinuada neste repositório. Instale as skills oficiais pelo procedimento acima; instalações pessoais antigas não são desinstaladas automaticamente. O suporte às skills Codex e ao fluxo ChatGPT Web permanece disponível.
+A antiga distribuição como plugin pessoal ChatGPT/Codex foi descontinuada neste repositório. Para OpenCode, use a [instalação global](Instalacao-global); para instalações por projeto ou outros agentes, consulte o [procedimento legado](Instalacao-legada). Instalações pessoais antigas não são desinstaladas automaticamente. O suporte às skills Codex e ao fluxo ChatGPT Web permanece disponível.
 
 ## Cuidar de uma issue
 

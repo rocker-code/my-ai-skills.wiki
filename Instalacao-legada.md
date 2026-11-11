@@ -1,8 +1,9 @@
 ## Instalação passo a passo (legado, para instalações por projeto)
 
 As etapas abaixo descrevem o procedimento anterior e **não são necessárias**
-para a instalação global acima; não misture os dois métodos sem conferir
-precedência de skills e personalizações existentes.
+para a [instalação global](Instalacao-global); em particular, as etapas 4, 5
+e 6 não fazem parte da instalação global. Não misture os dois métodos sem
+conferir precedência de skills e personalizações existentes.
 
 Use o terminal no repositório da aplicação em que os agentes vão trabalhar. Os exemplos usam Bash (Linux, macOS ou Git Bash) e OpenCode; substitua `opencode` por `codex` ou `claude-code` conforme seu agente.
 
@@ -42,7 +43,9 @@ Para uma instalação parcial, repita `--skill <name>`. Instale também as skill
 
 ### 3. Inicializar OpenSpec no repositório da aplicação
 
-As skills exigem OpenSpec, mas não instalam seu CLI nem inicializam o projeto:
+Neste método legado, as skills exigem OpenSpec, mas não instalam seu CLI nem
+inicializam o projeto (diferentemente do instalador global, que prepara o CLI
+quando ausente):
 
 ```bash
 npm install -g @fission-ai/openspec@latest
@@ -183,7 +186,7 @@ Instale a skill uma vez para seu agente e escopo (exemplo: OpenCode no projeto a
 npx skills add rocker-code/my-ai-skills --skill update-ai-workflow -a opencode -y
 ```
 
-Consulte a [skill de atualização](https://github.com/rocker-code/my-ai-skills/blob/main/skills/update-ai-workflow/SKILL.md). Ela verifica também protocolos, modelos, scripts e instruções; apenas rodar `npx skills update` não cobre todas essas partes nem garante instalar skills novas. No Web, sem acesso ao computador, ela informa o que falta executar no CLI. O bloco de instruções do projeto acima já inclui esse encaminhamento.
+Consulte a [skill de atualização](https://github.com/rocker-code/my-ai-skills/blob/main/skills/update-ai-workflow/SKILL.md). Ela verifica também protocolos, modelos, scripts e instruções; apenas rodar `npx skills update` não cobre todas essas partes nem garante instalar skills novas. No Web, sem acesso ao computador, ela informa o que falta executar no CLI. O [bloco de instruções para o agente Web](Guia-do-fluxo#instruções-para-copiar) inclui esse encaminhamento; o exemplo de `AGENTS.md` da etapa 6 não o inclui.
 
 Para atualização manual:
 

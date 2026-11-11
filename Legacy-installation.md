@@ -1,8 +1,9 @@
 ## Step-by-step installation (legacy, for per-project installs)
 
 The steps below document the earlier approach and are **not required** for
-the global installation above. Do not mix methods without checking skill
-precedence and existing customizations.
+[global installation](Global-installation); in particular, steps 4, 5 and 6
+are not part of global installation. Do not mix methods without checking
+skill precedence and existing customizations.
 
 Use the terminal in the application repository you want the agents to work on. The examples use Bash (Linux, macOS or Git Bash) and OpenCode; replace `opencode` with `codex` or `claude-code` for your agent.
 
@@ -42,7 +43,9 @@ For a partial installation, use repeated `--skill <name>` options. Install the s
 
 ### 3. Initialize OpenSpec in the application repository
 
-The skills enforce OpenSpec but do not install its CLI or initialize the project:
+In this legacy method, the skills enforce OpenSpec but do not install its CLI
+or initialize the project (unlike the global installer, which prepares the CLI
+if missing):
 
 ```bash
 npm install -g @fission-ai/openspec@latest
@@ -183,7 +186,7 @@ Install the skill once for your agent and scope (example: project-scoped OpenCod
 npx skills add rocker-code/my-ai-skills --skill update-ai-workflow -a opencode -y
 ```
 
-Read the [update skill](https://github.com/rocker-code/my-ai-skills/blob/main/skills/update-ai-workflow/SKILL.md). It also checks protocols, templates, helpers and instructions; `npx skills update` alone does not cover all components or guarantee installation of new skills. Web agents without access to the computer report the remaining CLI action. The shared project instructions above already include this routing.
+Read the [update skill](https://github.com/rocker-code/my-ai-skills/blob/main/skills/update-ai-workflow/SKILL.md). It also checks protocols, templates, helpers and instructions; `npx skills update` alone does not cover all components or guarantee installation of new skills. Web agents without access to the computer report the remaining CLI action. The [Web agent project instructions](Workflow-guide#instructions-to-copy) include this routing; the `AGENTS.md` example in step 6 does not.
 
 For manual updates:
 
